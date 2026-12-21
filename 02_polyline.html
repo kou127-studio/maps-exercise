@@ -1,0 +1,75 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>課題1：宮城大学から仙台駅までの移動軌跡</title>
+  <style>
+    body { font-family: sans-serif; margin: 16px; color: #102c49; }
+    h1 { font-size: 1.5rem; }
+    #map { height: 500px; max-height: 65vh; width: 100%; }
+    button { font: inherit; padding: 8px 12px; margin: 4px 4px 10px 0; }
+    #out { white-space: pre-wrap; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <nav><a href="index.html">演習一覧に戻る</a></nav>
+  <h1>課題1：宮城大学から仙台駅までの移動軌跡</h1>
+  <div id="maps-key-panel"></div>
+  <div id="map"></div>
+  <script>
+    let map, marker;
+
+    function initMap() {
+      map = new google.maps.Map(document.getElementById("map"), {
+        center: {lat:38.305258, lng:140.862149},
+        zoom:15, mapId:"DEMO_MAP_ID"
+      });
+      marker = new google.maps.marker.AdvancedMarkerElement({
+        map: map,
+        position: {lat:38.350511, lng:140.842173},
+        title: "宮城大学"
+      });
+
+      const path = [
+        {lat:38.350511, lng:140.842173},
+        {lat:38.348373, lng:140.841966},
+        {lat:38.344983, lng:140.839947},
+        {lat:38.340206, lng:140.838802},
+        {lat:38.32949, lng:140.841214},
+        {lat:38.323735, lng:140.84435},
+        {lat:38.314887, lng:140.844881},
+        {lat:38.312194, lng:140.846269},
+        {lat:38.305107, lng:140.852546},
+        {lat:38.297935, lng:140.85448},
+        {lat:38.286359, lng:140.856136},
+        {lat:38.278265, lng:140.860621},
+        {lat:38.271155, lng:140.862818},
+        {lat:38.272208, lng:140.869047},
+        {lat:38.268097, lng:140.870391},
+        {lat:38.260229, lng:140.875109},
+        {lat:38.260956, lng:140.87934},
+        {lat:38.258035, lng:140.881561},
+        {lat:38.260525, lng:140.88193},
+        {lat:38.260005, lng:140.882125}
+      ];
+
+      new google.maps.Polyline({
+        map: map, path: path,
+        strokeColor: "#2563EB", strokeWeight: 5
+      });
+
+      // 到着地点のマーカー
+      new google.maps.marker.AdvancedMarkerElement({
+        map: map,
+        position: {lat:38.260005, lng:140.882125},
+        title: "仙台駅"
+      });
+
+      map.setZoom(12);
+    }
+  </script>
+  <!-- Demo Keyはブラウザ内に保持し、公開HTMLには記述しない -->
+  <script src="./maps-loader.js"></script>
+</body>
+</html>
